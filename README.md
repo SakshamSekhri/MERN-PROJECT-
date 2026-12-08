@@ -6,9 +6,9 @@
 
 **[🚀 Launch the live app](https://pixelverse-evaluation-2.vercel.app)** · **[🎨 Open the editor](https://pixelverse-evaluation-2.vercel.app/blank.html)** · **[🖼️ Explore the Gallery](https://pixelverse-evaluation-2.vercel.app/gallery.html)** · **[▶️ Watch the tour](https://pixelverse-evaluation-2.vercel.app/tutorial/pixelverse-tour-evaluation-2.mp4)**
 
-[![PixelVerse Evaluation 2 homepage and tutorial poster](frontend/public/tutorial/pixelverse-tour-evaluation-2-poster.png)](https://pixelverse-evaluation-2.vercel.app)
+[![PixelVerse Evaluation 2 homepage and tutorial poster](CE2/frontend/public/tutorial/pixelverse-tour-evaluation-2-poster.png)](https://pixelverse-evaluation-2.vercel.app)
 
-PixelVerse is a browser-based pixel art studio with drawing tools, frame animation, image references, local recovery, cloud projects, publishing, a Gallery, and artist profiles. The repository keeps the **frontend and Express/MVC backend together** with MongoDB models, tests, a Postman collection, and the Evaluation 2 tutorial.
+PixelVerse is a browser-based pixel art studio with drawing tools, frame animation, image references, local recovery, cloud projects, publishing, a Gallery, and artist profiles. The `CE2/` folder keeps the **frontend and Express/MVC backend together** with MongoDB models, tests, a Postman collection, and the Evaluation 2 tutorial.
 
 | Live destination | What you can try |
 | --- | --- |
@@ -82,7 +82,7 @@ The [Evaluation 2 tour](https://pixelverse-evaluation-2.vercel.app/tutorial/pixe
 - **Email:** Nodemailer for verification, password reset, and Contact messages.
 - **Tests:** Node's built-in test runner and a Postman collection.
 
-The MVC organization separates Mongoose schemas in `backend/models/` (**models**), browser pages and modules in `frontend/` (**views**), request handlers in `backend/controllers/` (**controllers**), and HTTP method, path, authentication, and rate-limit declarations in `backend/routes/`. `backend/routes/index.js` mounts the API. `backend/auth.js` re-exports account helpers used by existing integrations.
+All source paths below are relative to `CE2/`. The MVC organization separates Mongoose schemas in `backend/models/` (**models**), browser pages and modules in `frontend/` (**views**), request handlers in `backend/controllers/` (**controllers**), and HTTP method, path, authentication, and rate-limit declarations in `backend/routes/`. `backend/routes/index.js` mounts the API. `backend/auth.js` re-exports account helpers used by existing integrations.
 
 ```mermaid
 flowchart LR
@@ -103,55 +103,43 @@ Publishing creates a separate artwork snapshot. Editing its source canvas later 
 This is a map of the main source and support files, grouped by purpose rather than every small module.
 
 ~~~text
-pixelverse/
-|-- frontend/                         # Browser app that Vite builds
-|   |-- index.html                    # Landing page and video
-|   |-- blank.html                    # Blank canvas and Studio
-|   |-- image.html                    # Image reference workflow
-|   |-- gallery.html                  # Gallery and artist profiles
-|   |-- guides.html                   # Help and video chapters
-|   |-- contact.html                  # Contact form
-|   |-- privacy.html, terms.html      # Public policy and service pages
-|   |-- google-bridge.html            # Google sign-in return flow
-|   |-- css/
-|   |   |-- base.css, components.css, tablet.css
-|   |   |-- components/              # Account, save, replay, onboarding UI
-|   |   +-- views/                   # Page-specific styles, including legal.css
-|   |-- js/
-|   |   |-- main.js, blank.js, image.js, gallery.js
-|   |   |-- canvas/                  # Grid, rendering, drawing tools, history
-|   |   |-- frames/                  # Frame data and timeline
-|   |   |-- animation/               # Playback, export, statistics
-|   |   |-- image/                   # Pixelation and palette conversion
-|   |   |-- core/                    # State, project codec, storage, API base
-|   |   |-- replay/                  # Local replay logic
-|   |   +-- views/                   # Editor, Studio, account, save, publish UI
-|   +-- public/tutorial/             # Evaluation 2 MP4, poster, captions, chapters
-|-- backend/
-|   |-- app.js                        # Express middleware and route mounting
-|   |-- index.js                      # Local API server and MongoDB setup
-|   |-- config.js                     # Server environment configuration
-|   |-- auth.js                       # Compatibility exports for account helpers
-|   |-- mail.js                       # Account and Contact email delivery
-|   |-- models/
-|   |   |-- index.js                  # Mongoose schemas and indexes
-|   |   +-- projectValidation.js      # Saved canvas validation
-|   |-- controllers/                 # Account, project, Gallery, Contact, notification, health handlers
-|   |-- routes/                      # HTTP paths, auth middleware, rate limits, route mounting
-|   +-- projectSnapshot.js           # Freeze and thumbnail publications
-|-- api/index.js                      # Vercel function entry for Express
-|-- scripts/                          # Local startup, moderation, and data migration
-|-- tests/                             # Unit and database integration tests
-|-- postman/
-|   +-- PixelVerse-Evaluation-2.postman_collection.json
-|-- package.json, package-lock.json
-|-- vite.config.js
-|-- vercel.json, render.yaml           # Deployment configuration
-|-- EVALUATION_2.md                    # Presentation and MVC walkthrough
+MERN-PROJECT-/
+|-- CE1/                               # Earlier evaluation source
+|-- CE2/                               # Evaluation 2 application root
+|   |-- frontend/                      # Browser app that Vite builds
+|   |   |-- index.html                 # Landing page and video
+|   |   |-- blank.html                 # Blank canvas and Studio
+|   |   |-- image.html                 # Image reference workflow
+|   |   |-- gallery.html               # Gallery and artist profiles
+|   |   |-- guides.html                # Help and video chapters
+|   |   |-- contact.html               # Contact form
+|   |   |-- privacy.html, terms.html   # Public policy and service pages
+|   |   |-- google-bridge.html         # Google sign-in return flow
+|   |   |-- css/                       # Shared and page styles
+|   |   |-- js/                        # Editor, animation, Gallery, and account modules
+|   |   +-- public/tutorial/           # Evaluation 2 MP4, poster, captions, chapters
+|   |-- backend/
+|   |   |-- app.js                     # Express middleware and route mounting
+|   |   |-- index.js                   # Local API server and MongoDB setup
+|   |   |-- config.js                  # Server environment configuration
+|   |   |-- mail.js                    # Account and Contact email delivery
+|   |   |-- models/                   # Mongoose schemas and project validation
+|   |   |-- controllers/              # Account, project, Gallery, Contact, notification, health handlers
+|   |   +-- routes/                   # HTTP paths, auth middleware, rate limits
+|   |-- api/index.js                   # Vercel function entry for Express
+|   |-- scripts/                       # Local startup, moderation, and data migration
+|   |-- tests/                         # Unit and database integration tests
+|   |-- postman/
+|   |   +-- PixelVerse-Evaluation-2.postman_collection.json
+|   |-- package.json, package-lock.json
+|   |-- vite.config.js
+|   |-- vercel.json, render.yaml       # Deployment configuration
+|   +-- EVALUATION_2.md               # Presentation and MVC walkthrough
+|-- .gitignore
 +-- README.md
 ~~~
 
-**Vite's root is frontend/**. The obsolete duplicate browser files at the repository root were removed so the source tree contains one browser app. dist/ is generated by the build and ignored by Git.
+**Vite's root is CE2/frontend/**. The generated `CE2/dist/` is ignored by Git. Run npm commands from `CE2/`.
 
 ## Run locally
 
@@ -165,12 +153,13 @@ pixelverse/
 ### 1. Install dependencies
 
 ~~~powershell
+cd CE2
 npm ci
 ~~~
 
 ### 2. Create a private environment file
 
-Create .env in the repository root. Minimal local settings:
+Create `.env` inside `CE2/`. Minimal local settings:
 
 ~~~dotenv
 PORT=4000
@@ -297,7 +286,7 @@ The predeployment audit was checked with a clean install, a production build, an
 
 ## Postman walkthrough
 
-Import the [Evaluation 2 Postman collection](postman/PixelVerse-Evaluation-2.postman_collection.json). It includes ten ordered requests: health, login, unauthenticated project rejection, create, list, read, update, read updated, delete, and confirm deletion.
+Import the [Evaluation 2 Postman collection](CE2/postman/PixelVerse-Evaluation-2.postman_collection.json). It includes ten ordered requests: health, login, unauthenticated project rejection, create, list, read, update, read updated, delete, and confirm deletion.
 
 The collection's baseUrl defaults to `https://pixelverse-evaluation-2.vercel.app`; change it if the Evaluation 2 deployment URL changes. Put a disposable verified account's email and password in **Postman variables only**. The Login test stores an access token, and Create stores the project ID for later requests. Run the collection in order. Keep passwords and tokens out of screenshots and commits.
 
@@ -313,7 +302,7 @@ Home and Guides use the [Evaluation 2 tutorial video](https://pixelverse-evaluat
 
 The dedicated Vercel project is `pixelverse-evaluation-2`. Its production variables point to a separate MongoDB Atlas project `pixelverse_2`, cluster `pixelverse-2`, and database `pixelverse_2`. Set `MONGO_URI`, `JWT_SECRET`, `CLIENT_ORIGINS`, `APP_ORIGIN`, `GOOGLE_CLIENT_ID`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`, and `CONTACT_TO` in Vercel; never commit their secret values. The new Atlas database received 90 existing Evaluation 2 documents across 12 model collections. The one-time copy was verified by document counts and hashes in [GitHub Actions run 40370714354](https://github.com/SakshamSekhri/MERN-PROJECT-/actions/runs/40370714354). The temporary Actions secrets and workflow were removed after migration. `scripts/migrate-evaluation-2-data.mjs` remains for audit and controlled recovery.
 
-This Vercel project was deployed from the linked checkout with Vercel CLI. A GitHub push does **not** automatically update the live site; deploy the intended commit to the linked `pixelverse-evaluation-2` project and verify the production URL afterward. Google Sign-In also needs the production URL in the Google OAuth client's authorized JavaScript origins, and its audience must include the people who should sign in.
+This Vercel project was deployed with Vercel CLI from the Evaluation 2 app directory. After this repository reorganization, run future Vercel CLI commands from `CE2/`, where its `package.json`, `vercel.json`, and local project link remain. A GitHub push does **not** automatically update the live site; deploy the intended commit to the linked `pixelverse-evaluation-2` project and verify the production URL afterward. Google Sign-In also needs the production URL in the Google OAuth client's authorized JavaScript origins, and its audience must include the people who should sign in.
 
 ## Troubleshooting
 
@@ -325,4 +314,4 @@ This Vercel project was deployed from the linked checkout with Vercel CLI. A Git
 | Postman returns 401 for project requests | Log in first with a verified disposable account and run the collection in order. |
 | A GitHub change is missing from the live site | Check which commit was deployed to the linked Vercel project; pushing alone does not deploy this project. |
 
-For a short presentation path and MVC talking points, see [EVALUATION_2.md](EVALUATION_2.md).
+For a short presentation path and MVC talking points, see [EVALUATION_2.md](CE2/EVALUATION_2.md).
