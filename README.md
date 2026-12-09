@@ -208,6 +208,8 @@ npm test
 
 Automated success does not replace browser checks for mobile layout, email delivery, Google prompts, or two-device Room behavior.
 
+The dependency audit has **two unresolved critical advisories** in the MongoDB driver used by Mongoose 8. Updating Mongoose to 9 removed those advisories but failed the integration journey test, so this milestone keeps the version that passed all 48 tests. The team must validate a compatible driver/Mongoose upgrade before deploying FE.
+
 ## Postman
 
 1. Import [PixelVerse.postman_collection.json](FE/postman/PixelVerse.postman_collection.json).
@@ -229,6 +231,6 @@ The current source also has `render.yaml` for an alternative host. Check email t
 
 ## Team handoff
 
-The remaining **approximately 40%** is for teammates to add and verify: cross-device and mobile QA, accessibility, performance under larger Rooms and Gallery feeds, production moderation and backup operations, deployment of the reviewed FE commit, and any final polish or assets. This is a planning split; the implementation and tests above describe what is actually in this push.
+The remaining **approximately 40%** is for teammates to add and verify: the MongoDB dependency security upgrade, cross-device and mobile QA, accessibility, performance under larger Rooms and Gallery feeds, production moderation and backup operations, deployment of the reviewed FE commit, and final polish or assets. This is a planning split; the implementation and tests above describe what is actually in this push.
 
 Start with the [FE quick start](FE/README.md), [frontend notes](FE/frontend/README.md), [backend notes](FE/backend/README.md), and [environment template](FE/.env.example). Keep future work in focused commits so each teammate's contribution is visible.
