@@ -1,0 +1,81 @@
+{
+  "info": {
+    "name": "PixelVerse manual API verification",
+    "description": "Evaluation 2: import this collection and use the deployed PixelVerse API in baseUrl. Run Health, then Login with a verified email/password test account. Use disposable artwork and run delete requests last. projectJson is a valid one-pixel 16x16 PixelVerse project. The collection does not store a real password or token.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{accessToken}}", "type": "string" }]
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "https://pixelverse-gilt.vercel.app" },
+    { "key": "accessToken", "value": "" },
+    { "key": "email", "value": "your-verified-test-account@example.com" },
+    { "key": "password", "value": "" },
+    { "key": "projectId", "value": "" },
+    { "key": "roomId", "value": "" },
+    { "key": "artworkId", "value": "" },
+    { "key": "postId", "value": "" },
+    { "key": "challengeId", "value": "" },
+    { "key": "projectJson", "value": "{\"v\":2,\"gridSize\":16,\"activeFrame\":0,\"frames\":[{\"id\":1,\"g\":{\"s\":16,\"p\":[\"#ff2e88\"],\"r\":[17,-1,1,0,238,-1]}}]}" }
+  ],
+  "item": [
+    {
+      "name": "01 Health and account",
+      "item": [
+        { "name": "Health", "request": { "auth": { "type": "noauth" }, "method": "GET", "url": "{{baseUrl}}/api/health" } },
+        { "name": "Login", "request": { "auth": { "type": "noauth" }, "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"email\":\"{{email}}\",\"password\":\"{{password}}\"}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/auth/login" }, "event": [{ "listen": "test", "script": { "exec": ["if (pm.response.code === 200) pm.collectionVariables.set('accessToken', pm.response.json().accessToken);"] } }] },
+        { "name": "Current account", "request": { "method": "GET", "url": "{{baseUrl}}/api/auth/me" } }
+      ]
+    },
+    {
+      "name": "02 Cloud project CRUD",
+      "item": [
+        { "name": "Create project", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"title\":\"Postman demo project\",\"project\":{{projectJson}}}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/projects" }, "event": [{ "listen": "test", "script": { "exec": ["if (pm.response.code === 201) pm.collectionVariables.set('projectId', pm.response.json().project.id);"] } }] },
+        { "name": "List projects", "request": { "method": "GET", "url": "{{baseUrl}}/api/projects" } },
+        { "name": "Read project", "request": { "method": "GET", "url": "{{baseUrl}}/api/projects/{{projectId}}" } },
+        { "name": "Update project", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"title\":\"Postman demo project updated\",\"project\":{{projectJson}}}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/projects/{{projectId}}" } },
+        { "name": "Delete project (run last)", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/projects/{{projectId}}" } }
+      ]
+    },
+    {
+      "name": "03 Collaboration",
+      "item": [
+        { "name": "Create room", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"title\":\"Postman demo room\",\"project\":{{projectJson}}}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/canvases" }, "event": [{ "listen": "test", "script": { "exec": ["if (pm.response.code === 201) pm.collectionVariables.set('roomId', pm.response.json().room.id);"] } }] },
+        { "name": "Read room", "request": { "method": "GET", "url": "{{baseUrl}}/api/canvases/{{roomId}}" } },
+        { "name": "Paint one pixel", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"requestId\":\"{{$guid}}\",\"strokeId\":\"{{$guid}}\",\"frameId\":1,\"cells\":[{\"x\":1,\"y\":1,\"to\":\"#ff2e88\"}]}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/canvases/{{roomId}}/pixel" } },
+        { "name": "Read ordered history", "request": { "method": "GET", "url": "{{baseUrl}}/api/canvases/{{roomId}}/history?after=0" } },
+        { "name": "Presence heartbeat", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"sessionId\":\"123e4567-e89b-42d3-a456-426614174000\",\"drawing\":false}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/canvases/{{roomId}}/presence" } },
+        { "name": "Save room version", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"label\":\"Postman checkpoint\"}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/canvases/{{roomId}}/versions" } }
+      ]
+    },
+    {
+      "name": "04 Gallery and community",
+      "item": [
+        { "name": "Publish art", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"title\":\"Postman pixel study\",\"description\":\"Disposable API demo\",\"tags\":[\"demo-art\"],\"visibility\":\"public\",\"project\":{{projectJson}}}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/gallery" }, "event": [{ "listen": "test", "script": { "exec": ["if (pm.response.code === 201) pm.collectionVariables.set('artworkId', pm.response.json().artwork.id);"] } }] },
+        { "name": "Search public art", "request": { "auth": { "type": "noauth" }, "method": "GET", "url": "{{baseUrl}}/api/gallery?q=Postman&tag=demo-art" } },
+        { "name": "Read artwork", "request": { "auth": { "type": "noauth" }, "method": "GET", "url": "{{baseUrl}}/api/gallery/{{artworkId}}" } },
+        { "name": "Save artwork", "request": { "method": "PUT", "url": "{{baseUrl}}/api/gallery/{{artworkId}}/bookmark" } },
+        { "name": "List saved art", "request": { "method": "GET", "url": "{{baseUrl}}/api/gallery/saved" } },
+        { "name": "Remove saved artwork", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/gallery/{{artworkId}}/bookmark" } },
+        { "name": "Create Town Square post", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"kind\":\"discussion\",\"title\":\"Postman hello\",\"body\":\"Testing the PixelVerse community API.\"}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/town-square/posts" }, "event": [{ "listen": "test", "script": { "exec": ["if (pm.response.code === 201) pm.collectionVariables.set('postId', pm.response.json().post.id);"] } }] },
+        { "name": "Read Town Square posts", "request": { "auth": { "type": "noauth" }, "method": "GET", "url": "{{baseUrl}}/api/town-square/posts" } },
+        { "name": "Delete Town Square post (run last)", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/town-square/posts/{{postId}}" } },
+        { "name": "Unpublish artwork (run last)", "request": { "method": "POST", "url": "{{baseUrl}}/api/gallery/{{artworkId}}/unpublish" } }
+      ]
+    },
+    {
+      "name": "05 Challenges",
+      "item": [
+        { "name": "List challenges", "request": { "auth": { "type": "noauth" }, "method": "GET", "url": "{{baseUrl}}/api/challenges" } },
+        { "name": "Create creative challenge", "event": [
+          { "listen": "prerequest", "script": { "exec": ["const now = Date.now();", "pm.collectionVariables.set('challengeStart', new Date(now - 30000).toISOString());", "pm.collectionVariables.set('challengeEnd', new Date(now + 600000).toISOString());", "pm.collectionVariables.set('challengeVotingEnd', new Date(now + 1200000).toISOString());"] } },
+          { "listen": "test", "script": { "exec": ["if (pm.response.code === 201) pm.collectionVariables.set('challengeId', pm.response.json().challenge.id);"] } }
+        ], "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"title\":\"Postman pixel quest\",\"topic\":\"Draw a tiny pink star.\",\"kind\":\"creative\",\"startsAt\":\"{{challengeStart}}\",\"endsAt\":\"{{challengeEnd}}\",\"votingEndsAt\":\"{{challengeVotingEnd}}\",\"gridSize\":16,\"palette\":[\"#ff2e88\",\"#ffffff\"],\"maxEntries\":10}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/challenges" } },
+        { "name": "Read challenge", "request": { "auth": { "type": "noauth" }, "method": "GET", "url": "{{baseUrl}}/api/challenges/{{challengeId}}" } },
+        { "name": "Submit one entry", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"project\":{{projectJson}}}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/challenges/{{challengeId}}/entries" } }
+      ]
+    }
+  ]
+}
