@@ -1,0 +1,22 @@
+.changelog-main { max-width: 1250px; }
+.changelog-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(245px, 310px); gap: 28px; align-items: start; }
+.changelog-timeline { border-left: 3px solid var(--pv-stone); padding-left: 20px; margin: 28px 0 0 8px; }
+.changelog-entry { position: relative; margin: 0 0 22px; }
+.changelog-entry::before { content: ''; position: absolute; left: -31px; top: 29px; width: 16px; height: 16px; border: 3px solid var(--pv-ink); background: var(--pv-sun); }
+.changelog-entry--latest { border-color: var(--pv-sun); }
+.changelog-entry--latest::before { background: var(--pv-magenta-lit); }
+.changelog-meta { display: flex; flex-wrap: wrap; gap: 9px 16px; align-items: center; color: var(--pv-sun-lit); font: 9px/1.6 var(--font-display); }
+.changelog-meta span:nth-child(2) { color: var(--pv-muted); }
+.changelog-badge { padding: 4px 7px; border: 2px solid var(--pv-magenta); color: var(--pv-magenta-lit) !important; }
+.changelog-entry h2, .changelog-side h2 { color: var(--pv-text); font: 14px/1.65 var(--font-display); margin: 17px 0 12px; }
+.changelog-entry ul { padding-left: 20px; margin: 0; }
+.changelog-entry li { padding: 0 0 10px 2px; line-height: 1.6; color: var(--pv-text); }
+.changelog-entry li::marker { color: var(--pv-sun-lit); }
+.changelog-entry a, .changelog-side a:not(.btn) { color: var(--pv-sun-lit); }
+.changelog-note { border-left: 3px solid var(--pv-sun); background: var(--pv-sky); color: var(--pv-muted); line-height: 1.55; margin: 6px 0 0; padding: 10px 13px; }
+.changelog-side { position: sticky; top: 84px; margin-top: 28px; }
+.changelog-side p { color: var(--pv-muted); line-height: 1.6; }
+.changelog-side .gallery-panel + .gallery-panel { margin-top: 24px; }
+.changelog-side .btn { margin-top: 8px; }
+@media (max-width: 820px) { .changelog-layout { grid-template-columns: 1fr; } .changelog-side { position: static; margin-top: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } .changelog-side .gallery-panel + .gallery-panel { margin-top: 22px; } }
+@media (max-width: 590px) { .changelog-timeline { padding-left: 15px; } .changelog-entry::before { left: -26px; } .changelog-side { display: block; } }
