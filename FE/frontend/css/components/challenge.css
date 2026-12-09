@@ -1,0 +1,13 @@
+.challenge-editor-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 9px 16px; border-bottom: 3px solid var(--pv-ink); background: var(--pv-stone-dk); }
+.challenge-editor-bar__text { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; flex: 1 1 380px; }
+.challenge-editor-bar__text strong { color: var(--pv-sun-lit); font: 9px/1.5 var(--font-display); }
+.challenge-editor-bar__title { color: var(--pv-text); font: 10px/1.5 var(--font-display); }
+.challenge-editor-bar__rules, .challenge-editor-bar__timer { color: var(--pv-muted); font: 12px/1.4 var(--font-body); }
+.challenge-editor-bar__timer { color: var(--pv-sun-lit); }
+.challenge-editor-bar__status { width: 100%; margin: 0; color: var(--pv-sun-lit); font-size: 13px; }
+.challenge-ref-preview { position: fixed; right: 20px; bottom: 20px; z-index: 30; width: min(300px, calc(100vw - 40px)); max-height: calc(100vh - 16px); overflow: auto; padding: 10px; border: 3px solid var(--pv-ink); background: var(--pv-stone-dk); box-shadow: 6px 6px 0 var(--pv-ink); }
+.challenge-ref-preview__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.challenge-ref-preview__handle { flex: 1; min-width: 0; padding: 8px 6px; border: 2px dashed var(--pv-sun); background: var(--pv-stone); color: var(--pv-sun-lit); font: 8px/1.5 var(--font-display); text-align: left; cursor: grab; touch-action: none; user-select: none; }
+.challenge-ref-preview__handle.is-dragging { cursor: grabbing; }
+.challenge-ref-preview__handle:focus-visible { outline: 2px solid var(--pv-sun-lit); outline-offset: 2px; }
+.challenge-ref-preview img { display: block; width: 100%; aspect-ratio: 1; max-height: calc(100vh - 100px); object-fit: contain; margin-top: 8px; background: var(--pv-sky); image-rendering: pixelated; }
