@@ -1,6 +1,7 @@
 import '../../css/evaluationGate.css';
 
-export const finalFeaturesEnabled = import.meta.env.VITE_SHOW_FINAL_FEATURES !== 'false';
+// Re-enable the final community UI after teammate-owned pages and API routes return.
+export const finalFeaturesEnabled = false;
 
 export function applyEvaluationGate() {
   if (finalFeaturesEnabled) return;

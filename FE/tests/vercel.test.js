@@ -37,9 +37,8 @@ test('the Vercel API entry connects to MongoDB and serves the existing Express r
       const health = await fetch(`${origin}/api/index?pv_route=health`);
       assert.equal(health.status, 200);
       assert.equal((await health.json()).database, 'connected');
-      const challenges = await fetch(`${origin}/api/index?pv_route=challenges&page=1`);
-      assert.equal(challenges.status, 200);
-      assert.ok(Array.isArray((await challenges.json()).challenges));
+      const projects = await fetch(`${origin}/api/index?pv_route=projects`);
+      assert.equal(projects.status, 401);
       const login = await fetch(`${origin}/api/index?pv_route=auth%2Flogin`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: 'invalid', password: 'invalid' }),
