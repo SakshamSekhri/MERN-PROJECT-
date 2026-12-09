@@ -8,6 +8,7 @@ const pages = {
   'blank.html': () => import('./pages/EditorPage.jsx'),
   'image.html': () => import('./pages/ReferencePage.jsx'),
   'gallery.html': () => import('./pages/GalleryPage.jsx'),
+  'town-square.html': () => import('./pages/TownSquarePage.jsx'),
   'guides.html': () => import('./pages/GuidesPage.jsx'),
   'changelog.html': () => import('./pages/ChangelogPage.jsx'),
   'google-bridge.html': () => import('./pages/GoogleBridgePage.jsx'),
