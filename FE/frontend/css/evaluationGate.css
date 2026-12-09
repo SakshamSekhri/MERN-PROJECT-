@@ -1,0 +1,24 @@
+/* Evaluation 2 keeps the final-presentation features in source, but out of the UI. */
+html.pv-evaluation-two a[href^="town-square.html"],
+html.pv-evaluation-two a[href^="challenges.html"],
+html.pv-evaluation-two a[href="changelog.html"],
+html.pv-evaluation-two a[href="#rooms"],
+html.pv-evaluation-two a[href="#challenges"],
+html.pv-evaluation-two a[href="#town-square"],
+html.pv-evaluation-two [data-room-open],
+html.pv-evaluation-two [data-tour-scene="town"],
+html.pv-evaluation-two [data-tour-scene="challenges"],
+html.pv-evaluation-two #community,
+html.pv-evaluation-two #rooms,
+html.pv-evaluation-two #challenges,
+html.pv-evaluation-two #town-square,
+html.pv-evaluation-two .guides-side details:last-of-type,
+html.pv-evaluation-two li:has(> a[href^="town-square.html"]),
+html.pv-evaluation-two li:has(> a[href^="challenges.html"]),
+html.pv-evaluation-two li:has(> a[href="changelog.html"]),
+html.pv-evaluation-two .changelog-entry[aria-labelledby="update-live-rooms"],
+html.pv-evaluation-two .changelog-entry[aria-labelledby="update-town-square"],
+html.pv-evaluation-two .changelog-entry[aria-labelledby="update-m6"],
+html.pv-evaluation-two .changelog-entry[aria-labelledby="update-m3"] {
+  display: none !important;
+}
