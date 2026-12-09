@@ -6,7 +6,7 @@
 
 [**🚀 Open the live site**](https://pixelverse-gilt.vercel.app/) · [Editor](https://pixelverse-gilt.vercel.app/blank.html) · [Gallery](https://pixelverse-gilt.vercel.app/gallery.html) · [Guides](https://pixelverse-gilt.vercel.app/guides.html) · [API health](https://pixelverse-gilt.vercel.app/api/health)
 
-> **FE milestone, approximately 60% of the planned team delivery.** This repository push includes the working application source and the major user flows. The remaining team work is listed below. The live link is the existing Vercel deployment; pushing this commit does not by itself publish the new FE source.
+> **FE milestone, approximately 80% of the planned team delivery.** This repository push adds Town Square, tutorial poster assets, browser QA/comparison scripts, and deployment/evaluation runbooks on top of the core FE application. The remaining ~20% team work is listed below. The live link is the existing Vercel deployment; pushing this commit does not by itself publish the new FE source.
 
 PixelVerse lets artists draw and animate pixel art, turn images into references, keep local or cloud copies, publish work to a Gallery, and collaborate. The FE application adds React views, Motion Lab, live Rooms, Town Square, and timed Challenges while retaining the original canvas algorithms. No screenshots are included in this repository update.
 
@@ -280,6 +280,6 @@ The current source also has `render.yaml` for an alternative host. Check email t
 
 ## Team handoff
 
-The remaining **approximately 40%** is for teammates to add and verify: the MongoDB dependency security upgrade, cross-device and mobile QA, accessibility, performance under larger Rooms and Gallery feeds, production moderation and backup operations, deployment of the reviewed FE commit, and final polish or assets. This is a planning split; the implementation and tests above describe what is actually in this push.
+The remaining **approximately 20%** is for the next teammate to add and verify: Timed Challenges (pages, API routes, seed script, and integration/journey tests), re-enabling the final community UI gate, the MongoDB dependency security upgrade, cross-device and mobile QA, accessibility, performance under larger Rooms and Gallery feeds, production moderation and backup operations, deployment of the reviewed FE commit, and final polish. This is a planning split; the implementation and tests above describe what is actually in this push.
 
 Start with the [FE quick start](FE/README.md), [frontend notes](FE/frontend/README.md), [backend notes](FE/backend/README.md), and [environment template](FE/.env.example). Keep future work in focused commits so each teammate's contribution is visible.
