@@ -309,7 +309,7 @@ export default function LandingPage() {
           {"\n"}
           <div className="pv-video-section__screen">
             {"\n"}
-            <video data-pixelverse-tour="" controls preload="metadata" playsInline="" aria-label="PixelVerse guided walkthrough video">
+            <video data-pixelverse-tour="" controls preload="metadata" playsInline="" poster="/tutorial/pixelverse-tour-poster.png" aria-label="PixelVerse guided walkthrough video">
               {"\n"}
               <source src="/tutorial/pixelverse-tour-ava-motion.mp4?v=20261124-image-export" type="video/mp4" />
               {"\n"}

@@ -84,7 +84,7 @@ export default function GuidesPage() {
           {"Watch real PixelVerse interactions: drawing, Studio, Motion Lab, image conversion and downloads, account sign-in, cloud saving, publishing, Gallery, Town Square, Rooms, and Challenges."}
         </p>
         {"\n"}
-        <video ref={video} data-pixelverse-tour="" controls preload="metadata" playsInline="" aria-label="PixelVerse guided walkthrough video">
+        <video ref={video} data-pixelverse-tour="" controls preload="metadata" playsInline="" poster="/tutorial/pixelverse-tour-poster.png" aria-label="PixelVerse guided walkthrough video">
           {"\n"}
           <source src="/tutorial/pixelverse-tour-ava-motion.mp4?v=20261124-image-export" type="video/mp4" />
           {"\n"}
