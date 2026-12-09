@@ -14,6 +14,8 @@ PixelVerse lets artists draw and animate pixel art, turn images into references,
 
 - [What's in this milestone](#whats-in-this-milestone)
 - [Architecture](#architecture)
+- [Technology stack](#technology-stack)
+- [Application flow](#application-flow)
 - [Repository structure](#repository-structure)
 - [Run locally](#run-locally)
 - [User journeys](#user-journeys)
@@ -73,6 +75,53 @@ Vite builds the HTML entry points and React pages in `FE/frontend/react/`. Drawi
 
 The browser calls the API over the same site origin in production. Database credentials and SMTP credentials stay in server environment variables.
 
+## Technology stack
+
+| Layer | Technology | Role in PixelVerse |
+| --- | --- | --- |
+| Interface | React 19, JavaScript modules, HTML, CSS | Page views, dialogs, canvas controls, responsive layouts, and browser interactions |
+| Drawing and media | Canvas API and browser media APIs | Pixel editing, image conversion, animation preview, and exports |
+| Frontend tooling | Vite 6 | Local development server, `/api` proxy, and multi-page production build |
+| HTTP backend | Node.js and Express 5 | Validation, authentication, authorization, project CRUD, community APIs, and Contact |
+| Data layer | MongoDB with Mongoose 8 | Accounts, projects, published artwork, Rooms, challenges, and indexes |
+| Live collaboration | WebSockets with `ws` | Low-latency Room previews and sync signals; ordered changes are stored through the API |
+| Identity and mail | `jose`, Google Auth Library, Nodemailer | Access tokens, Google credential verification, account email, and Contact delivery |
+| Hosting | Vercel Functions and Vite output | Serves the frontend and same-origin API from the configured `FE/` root |
+| Verification | Node.js test runner and Postman collections | Automated unit/integration checks and manual API requests |
+
+The frontend never opens a direct MongoDB connection. Express owns database access and checks the signed-in account and feature permissions before reading or changing private data. Atlas, Google, and SMTP settings are supplied through private environment variables.
+
+## Application flow
+
+~~~mermaid
+flowchart TD
+  Start[Open PixelVerse] --> Create[Draw pixels or convert an image]
+  Create --> Local[(Local draft and recovery)]
+  Create --> Account{Sign in?}
+  Account -->|Email verification or Google| Auth[Express authentication]
+  Auth --> Session[Access token and refresh session]
+  Session --> Cloud[Save or open a private cloud project]
+  Session --> Publish[Publish a frozen artwork copy]
+  Session --> Room[Create or join a Room]
+  Session --> Challenge[Enter a timed Challenge]
+  Cloud --> Data[(MongoDB)]
+  Publish --> Data
+  Publish --> Gallery[Gallery and artist profile]
+  Room --> Live[Live preview and ordered Room history]
+  Live --> Data
+  Challenge --> Score[Server validation and scoring]
+  Score --> Data
+~~~
+
+1. **Enter and create:** The landing page opens the editor, image converter, Gallery, Guides, and community pages. Drawing changes update the browser canvas immediately. Local drafts and recovery copies stay in the current browser profile.
+2. **Authenticate when needed:** Manual sign-up sends a verification email; Google sign-in verifies a Google credential on the backend. Express issues an access token and manages refresh sessions. Guests can draw locally, while protected API actions require a valid account.
+3. **Store private work:** The browser sends project JSON to `/api/projects`. Express validates the project and ownership, then Mongoose saves it in MongoDB. Before opening another cloud project, the browser makes a separate local recovery copy of the current work.
+4. **Publish and discover:** Publishing creates a frozen Gallery record with visibility settings. Gallery feeds, search, reactions, comments, and artist profiles read authorized views of those records; later edits to the source project do not alter the published copy.
+5. **Collaborate and compete:** Room edits pass role checks and are written as ordered changes; WebSockets carry temporary previews. Challenge submissions pass server-side deadline, grid, palette, and entry checks before voting or reference scoring determines results.
+6. **Get help:** Guides and the tutorial work in the frontend. The Contact form sends a validated request to Express, which delivers it through configured SMTP.
+
+For the corresponding routes and storage boundaries, see [API and data](#api-and-data) and [Architecture](#architecture).
+
 ## Repository structure
 
 ~~~text
@@ -90,7 +139,7 @@ MERN-PROJECT-/
 │   │   ├── react/               React pages, dialogs, and shared UI
 │   │   ├── js/                  Canvas, animation, image, storage, and API modules
 │   │   ├── css/                 Responsive and feature styles
-│   │   ├── public/tutorial/     Shipped video, captions, posters, chapters
+│   │   ├── public/tutorial/     Shipped videos, captions, and chapters
 │   │   └── *.html               Vite page entry points
 │   ├── postman/                 Manual API collections
 │   ├── scripts/                 Local startup and operator tools
@@ -111,7 +160,7 @@ Generated `dist/`, `node_modules/`, local MongoDB files, backups, `.vercel/`, an
 Requirements: Node.js 20+ with npm, MongoDB Community Server or Atlas, and a private environment file. Email flows need SMTP. Google sign-in needs an authorized Google OAuth client.
 
 ~~~powershell
-cd "C:\Users\dell\Desktop\MERN PROJECT\FE"
+cd FE
 npm ci
 Copy-Item .env.example .env
 npm run dev
