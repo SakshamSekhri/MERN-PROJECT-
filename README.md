@@ -1,18 +1,20 @@
-# 🎮 PixelVerse
+<p align="center"><img src="docs/pixelverse-banner.svg" alt="PixelVerse: draw, animate, share" width="100%"></p>
 
-### Final Evaluation · A pixel art studio, Gallery, and shared creative space
+# 🎮 PixelVerse · Final Evaluation
 
-**React 19** · **Vite** · **Express 5** · **MongoDB Atlas** · **WebSockets** · **Vercel**
+**A pixel art studio with animation, private cloud projects, a Gallery, and shared creative tools.** Built with React 19, Vite, Express 5, MongoDB/Mongoose, and WebSockets.
 
-[**🚀 Open the live site**](https://pixelverse-gilt.vercel.app/) · [Editor](https://pixelverse-gilt.vercel.app/blank.html) · [Gallery](https://pixelverse-gilt.vercel.app/gallery.html) · [Guides](https://pixelverse-gilt.vercel.app/guides.html) · [API health](https://pixelverse-gilt.vercel.app/api/health)
+[🌐 Existing live site](https://pixelverse-gilt.vercel.app/) · [🎨 Editor](https://pixelverse-gilt.vercel.app/blank.html) · [🖼️ Gallery](https://pixelverse-gilt.vercel.app/gallery.html) · [📖 Guides](https://pixelverse-gilt.vercel.app/guides.html) · [💚 API health](https://pixelverse-gilt.vercel.app/api/health)
 
-> **FE milestone, approximately 80% of the planned team delivery.** This repository push adds Town Square, tutorial poster assets, browser QA/comparison scripts, and deployment/evaluation runbooks on top of the core FE application. The remaining ~20% team work is listed below. The live link is the existing Vercel deployment; pushing this commit does not by itself publish the new FE source.
+> **Repository status · full FE feature source.** `CE1/` and `CE2/` preserve earlier evaluations; `FE/` now contains the editor, Motion Lab, Gallery, Rooms, Town Square, and Challenges from the three-person team. Launch checks and the MongoDB dependency advisory remain open. The linked live site is an **existing deployment** and may differ from this GitHub checkout; this README update does not deploy FE.
 
-PixelVerse lets artists draw and animate pixel art, turn images into references, keep local or cloud copies, publish work to a Gallery, and collaborate. The FE application adds React views, Motion Lab, live Rooms, Town Square, and timed Challenges while retaining the original canvas algorithms. No screenshots are included in this repository update.
+PixelVerse takes an artwork from its first pixel to a saved, animated, published, or shared project. The current checkout includes the editor, image tools, accounts, cloud projects, Gallery, Motion Lab, live Rooms, Town Square, and timed Challenges. The banner and video card are original SVG illustrations; no screenshots are included in this documentation update.
 
 ## Contents
 
-- [What's in this milestone](#whats-in-this-milestone)
+- [Features at a glance](#features-at-a-glance)
+- [Watch the walkthrough](#watch-the-walkthrough)
+- [Data model](#data-model)
 - [Architecture](#architecture)
 - [Technology stack](#technology-stack)
 - [Application flow](#application-flow)
@@ -20,16 +22,18 @@ PixelVerse lets artists draw and animate pixel art, turn images into references,
 - [Run locally](#run-locally)
 - [User journeys](#user-journeys)
 - [API and data](#api-and-data)
+- [Authentication and permissions](#authentication-and-permissions)
 - [Algorithms](#algorithms)
 - [Edge cases and safeguards](#edge-cases-and-safeguards)
 - [Tests](#tests)
+- [Validation pipeline](#validation-pipeline)
 - [Postman](#postman)
 - [Deployment](#deployment)
 - [Team handoff](#team-handoff)
 
-## What's in this milestone
+## Features at a glance
 
-| Area | Included now |
+| Area | Current GitHub checkout |
 | --- | --- |
 | Pixel editor | Pencil, eraser, fill, picker, palettes, grid sizes, undo/redo, selection, replay, local recovery, and export |
 | Animation | Frame timeline, onion skin, Studio playback, and Motion Lab pose/path interpolation |
@@ -40,9 +44,15 @@ PixelVerse lets artists draw and animate pixel art, turn images into references,
 | Collaboration | Invite-only Rooms, roles, ordered pixel changes, presence, contributor views, shared replay, and named versions |
 | Community | Town Square discussions, collaboration requests, host decisions, and entry into accepted Rooms |
 | Challenges | Scheduled creative/reference prompts, entry limits, server deadlines, voting or reference scoring, and rankings |
-| Help | Guides, Contact, Changelog, and tutorial media |
+| Help | Guides, Contact, Changelog, and full or Evaluation 2 tutorial media |
 
-The percentage describes a **team milestone**, not the number of files or automated test coverage. The remaining work is operational and quality focused; see [Team handoff](#team-handoff).
+All major FE feature areas are present in the source tree. The remaining work is release hardening and verification; see [Team handoff](#team-handoff).
+
+## Watch the walkthrough
+
+[![Watch the PixelVerse guided tutorial](docs/pixelverse-video.svg)](FE/frontend/public/tutorial/pixelverse-tour-ava-motion.mp4)
+
+The linked [full FE walkthrough](FE/frontend/public/tutorial/pixelverse-tour-ava-motion.mp4) covers canvas tools, animation, image conversion, cloud saves, Gallery, Rooms, Town Square, and Challenges. [English captions](FE/frontend/public/tutorial/pixelverse-tour.vtt) are available separately. An [Evaluation 2 cut](FE/frontend/public/tutorial/pixelverse-tour-evaluation-2.mp4) and its [captions](FE/frontend/public/tutorial/pixelverse-tour-evaluation-2.vtt) are also shipped. GitHub may open the MP4 in its file viewer or download it; the card is a link, not an embedded player.
 
 ### Where artwork lives
 
@@ -55,6 +65,29 @@ The percentage describes a **team milestone**, not the number of files or automa
 | Account, session, notifications | MongoDB | Signed-in user and authorized API flows |
 
 A Gallery post is a snapshot. Editing its source project later does not silently change the published art.
+
+## Data model
+
+~~~mermaid
+erDiagram
+  USER ||--o{ SESSION : starts
+  USER ||--o{ CANVAS : owns
+  USER ||--o{ ARTWORK : publishes
+  USER ||--o{ ACTIVITY_NOTIFICATION : receives
+  CANVAS ||--o{ PIXEL_DELTA : records
+  CANVAS ||--o{ CANVAS_VERSION : saves
+  ARTWORK ||--o{ ARTWORK_COMMENT : receives
+  USER ||--o{ ARTWORK_COMMENT : writes
+  USER ||--o{ TOWN_POST : authors
+  TOWN_POST ||--o{ TOWN_REPLY : receives
+  TOWN_POST ||--o{ TOWN_JOIN_REQUEST : receives
+  USER ||--o{ CHALLENGE : hosts
+  CHALLENGE ||--o{ CHALLENGE_ENTRY : accepts
+  USER ||--o{ CHALLENGE_ENTRY : submits
+  CHALLENGE_ENTRY ||--o{ CHALLENGE_VOTE : receives
+~~~
+
+`Canvas` holds private cloud projects and collaborative Room data. Room deltas and versions preserve ordered history; Gallery `Artwork` holds a separate frozen publication. Town Square posts have replies and join requests; Challenges have frozen entries and votes. Follows, reactions, bookmarks, reports, and moderation actions also live in related MongoDB collections. The browser reaches these collections only through authorized API routes.
 
 ## Architecture
 
@@ -82,8 +115,8 @@ The browser calls the API over the same site origin in production. Database cred
 | Interface | React 19, JavaScript modules, HTML, CSS | Page views, dialogs, canvas controls, responsive layouts, and browser interactions |
 | Drawing and media | Canvas API and browser media APIs | Pixel editing, image conversion, animation preview, and exports |
 | Frontend tooling | Vite 6 | Local development server, `/api` proxy, and multi-page production build |
-| HTTP backend | Node.js and Express 5 | Validation, authentication, authorization, project CRUD, community APIs, and Contact |
-| Data layer | MongoDB with Mongoose 8 | Accounts, projects, published artwork, Rooms, challenges, and indexes |
+| HTTP backend | Node.js and Express 5 | Validation, authentication, authorization, project CRUD, Gallery, Rooms, Town Square, Challenges, and Contact |
+| Data layer | MongoDB with Mongoose 8 | Accounts, projects, published artwork, Room history, community posts, Challenge entries, and indexes |
 | Live collaboration | WebSockets with `ws` | Low-latency Room previews and sync signals; ordered changes are stored through the API |
 | Identity and mail | `jose`, Google Auth Library, Nodemailer | Access tokens, Google credential verification, account email, and Contact delivery |
 | Hosting | Vercel Functions and Vite output | Serves the frontend and same-origin API from the configured `FE/` root |
@@ -128,6 +161,7 @@ For the corresponding routes and storage boundaries, see [API and data](#api-and
 MERN-PROJECT-/
 ├── CE1/                         Earlier evaluation source
 ├── CE2/                         Evaluation 2 source and its test collection
+├── docs/                        Original SVG banner and video artwork
 ├── FE/                          Final Evaluation application
 │   ├── api/                     Vercel Express and live adapters
 │   ├── backend/
@@ -153,7 +187,7 @@ MERN-PROJECT-/
 └── README.md                    This FE guide
 ~~~
 
-Generated `dist/`, `node_modules/`, local MongoDB files, backups, `.vercel/`, and private `.env` files are not part of the repository. Experimental demos and screenshots are intentionally outside this milestone.
+Generated `dist/`, `node_modules/`, local MongoDB files, backups, `.vercel/`, and private `.env` files are not part of the repository. This documentation update adds original SVG artwork and no screenshots.
 
 ## Run locally
 
@@ -166,7 +200,7 @@ Copy-Item .env.example .env
 npm run dev
 ~~~
 
-Edit `FE/.env` with your own private values before starting. Do not commit it. `npm run dev` starts the API on `127.0.0.1:4000` and the Vite website on port `5173`, starting a local MongoDB process if a local URI is configured and no server is listening. Open [http://127.0.0.1:5173/](http://127.0.0.1:5173/). Keep the terminal running.
+Edit `FE/.env` with your own private values before starting. Do not commit it. Keep `VITE_SHOW_FINAL_FEATURES=true` to show Rooms, Town Square, Challenges, and the full tutorial. `npm run dev` starts the API on `127.0.0.1:4000` and the Vite website on port `5173`, starting a local MongoDB process if a local URI is configured and no server is listening. Open [http://127.0.0.1:5173/](http://127.0.0.1:5173/). Keep the terminal running.
 
 | Variable | Purpose |
 | --- | --- |
@@ -176,7 +210,7 @@ Edit `FE/.env` with your own private values before starting. Do not commit it. `
 | `GOOGLE_CLIENT_ID` | Google sign-in, if enabled |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` | Verification, reset, and Contact mail |
 | `CONTACT_TO` | Contact inbox |
-| `VITE_SHOW_FINAL_FEATURES` | Set to `false` only for an Evaluation 2 presentation |
+| `VITE_SHOW_FINAL_FEATURES` | Set to `true` for the full FE navigation and full tutorial; `false` presents the Evaluation 2 subset |
 
 Run `npm run dev:web` or `npm run dev:api` when starting the two processes separately. `npm run dev:lan` exposes the Vite site to another device on a trusted local network. Google sign-in and email links depend on their configured origins; a second device must use an origin those flows support.
 
@@ -186,8 +220,8 @@ Run `npm run dev:web` or `npm run dev:api` when starting the two processes separ
 2. **Keep:** Browser saves and recovery work without an account. Sign in with a verified account to create a private cloud project and reopen it on another device.
 3. **Convert:** Upload an image, choose crop or fit and a palette, download the pixel conversion, or use it as a reference while drawing.
 4. **Share:** Publish a frozen artwork copy, choose visibility and tags, then find it in Gallery and on the artist profile.
-5. **Collaborate:** Create a Room, invite another account as editor or viewer, draw, inspect ordered history and contributions, and save a named version.
-6. **Join a challenge:** Read its schedule, grid and palette rules, create an entry, and submit before the server deadline. The ranking method depends on the challenge type.
+5. **Collaborate:** Create a Room, invite an editor or viewer, draw together, inspect ordered history and contributions, and save a named version. Town Square collaboration posts can lead accepted artists into a Room.
+6. **Join a challenge:** Read its schedule, grid and palette rules, create one frozen entry, and submit before the server deadline. Creative and reference challenges use different ranking methods.
 7. **Get help:** Open Guides for the walkthrough or send a Contact message.
 
 ## API and data
@@ -204,9 +238,44 @@ Run `npm run dev:web` or `npm run dev:api` when starting the two processes separ
 | `/api/notifications` | Activity feed and read state |
 | `/api/contact` | Validated message delivery |
 
-The [FE Postman collection](FE/postman/PixelVerse.postman_collection.json) has request examples for manual API checks. The earlier [Evaluation 2 collection](FE/postman/PixelVerse-Evaluation-2.postman_collection.json) focuses on health, login, and private project CRUD. Use disposable verified accounts and keep tokens out of screenshots and commits.
+The [FE Postman collection](FE/postman/PixelVerse.postman_collection.json) currently contains health, account, cloud project, Room, and Gallery examples. Town Square and Challenges routes exist in source and tests, but their manual Postman requests still need to be added. The earlier [Evaluation 2 collection](FE/postman/PixelVerse-Evaluation-2.postman_collection.json) focuses on health, login, and private project CRUD. Use disposable verified accounts and keep tokens out of screenshots and commits.
 
-**Authentication flow:** manual registration creates a verification token and sends a link; login is allowed after verification. Passwords are salted and hashed. Google credentials are verified by the backend. Access tokens authorize API requests, while refresh sessions are tracked server side with an HTTP-only cookie. Private project routes filter by owner. Rooms additionally enforce owner, editor, and viewer roles.
+## Authentication and permissions
+
+~~~mermaid
+sequenceDiagram
+  actor Artist
+  participant Browser
+  participant API as Express API
+  participant DB as MongoDB
+  participant Mail as SMTP
+  participant Google as Google Identity
+  Artist->>Browser: Sign up with email and password
+  Browser->>API: POST registration details
+  API->>DB: Store salted password hash and verification state
+  API->>Mail: Send verification link
+  Artist->>API: Open verification link
+  API->>DB: Mark email verified
+  Artist->>Browser: Sign in or choose Google
+  Browser->>API: Credentials or Google identity token
+  API->>Google: Verify Google token when used
+  API->>DB: Check account and refresh session
+  API-->>Browser: Access token + HTTP-only refresh cookie
+  Browser->>API: Project or Gallery request with access token
+  API->>DB: Enforce owner, author, or Room role
+  DB-->>API: Authorized data
+  API-->>Browser: Response
+~~~
+
+Passwords are salted and hashed; the browser does not receive a password hash or MongoDB credential. The API checks the account again on protected requests. Password-reset and verification links depend on configured SMTP and the correct public `APP_ORIGIN`.
+
+| Actor | Allowed action in FE |
+| --- | --- |
+| Guest | Draw and recover local artwork, browse public Gallery content |
+| Verified account | Save private cloud projects, publish art, save or react to artwork, and manage their profile |
+| Cloud project owner | Read, change, or delete only their own project |
+| Room viewer / editor / owner | Read-only view / edit pixels / manage membership and versions; server checks the role |
+| Artwork author / moderator | Manage their own post / review reported content according to moderator permissions |
 
 ## Algorithms
 
@@ -220,8 +289,8 @@ The [FE Postman collection](FE/postman/PixelVerse.postman_collection.json) has r
 | [Reference comparison](FE/frontend/js/compare/similarity.js) | Classifies exact, close, wrong, missing, extra and empty cells | Gives accuracy feedback without awarding free points for empty padding |
 | [Motion interpolation](FE/frontend/js/animation/motion.js) | Interpolates timed poses; inverse rasterization maps output cells back to the source | Generates editable frames without holes in scaled artwork |
 | [Ordered Room deltas](FE/backend/canvases.js) | Validates strokes, appends sequenced changes, and replays history | Keeps multiple editors converged and supports undo/version history |
-| [MongoDB lease](FE/backend/mongoLease.js) | Serializes mutations for a shared resource | Prevents conflicting room/challenge writes across API instances |
-| [Challenge ranking](FE/backend/challengeScoring.js) | Applies server phases, versioned reference scores or vote totals, then deterministic tie order | Keeps submissions and results consistent |
+| [MongoDB lease](FE/backend/mongoLease.js) | Serializes mutations for a shared resource | Prevents conflicting Room and Challenge writes across API instances |
+| [Challenge ranking](FE/backend/challengeScoring.js) | Implements versioned reference scores, vote totals, and deterministic ties | Keeps submissions and results consistent |
 
 ## Edge cases and safeguards
 
@@ -241,11 +310,13 @@ The [FE Postman collection](FE/postman/PixelVerse.postman_collection.json) has r
 
 ## Tests
 
-The FE source was checked on **9 December 2026**:
+The latest full FE source was checked on **10 December 2026** in an isolated Git worktree:
 
 - `npm run build`: passed.
 - `npm test` without a test URI: 37 passed, 11 database tests skipped.
 - `npm test` with a disposable local MongoDB replica set: **48 passed, 0 failed, 0 skipped**. This included auth, project ownership, Room history/live preview, Gallery, Town Square, Challenges, Contact, backups, and Vercel API routing.
+
+An isolated `npm ci` attempt could not finish because this computer's system drive ran out of space. The build and tests used the existing dependency installation from the same committed lockfile. The disposable database ran on a separate drive and was removed after the test run.
 
 To repeat the integration run, set `MONGO_TEST_URI` to a **disposable local** database named exactly `pixelverse_m2_integration_test`, then run `npm test`. The tests create and drop several named test databases. Never point this variable at a production Atlas database. The ordinary build and test commands are:
 
@@ -257,7 +328,28 @@ npm test
 
 Automated success does not replace browser checks for mobile layout, email delivery, Google prompts, or two-device Room behavior.
 
-The dependency audit has **two unresolved critical advisories** in the MongoDB driver used by Mongoose 8. Updating Mongoose to 9 removed those advisories but failed the integration journey test, so this milestone keeps the version that passed all 48 tests. The team must validate a compatible driver/Mongoose upgrade before deploying FE.
+The dependency audit has **two unresolved critical advisories** in the MongoDB driver used by Mongoose 8. A trial Mongoose 9 upgrade failed an integration journey, so FE keeps the version that passed all 48 current tests. The team must validate a compatible driver/Mongoose upgrade before deploying FE.
+
+## Validation pipeline
+
+This is the **manual release checklist**, not a claim that GitHub Actions or automatic deployment is configured:
+
+~~~mermaid
+flowchart LR
+  A[Checkout FE source] --> B[npm ci]
+  B --> C[npm run build]
+  C --> D[npm test: unit and API checks]
+  D --> E[Disposable MongoDB replica set]
+  E --> F[Run all integration tests]
+  F --> G[Postman: health, auth, CRUD, Gallery, Rooms, community]
+  G --> H[Browser: editor, mobile, email, Google, two-device Room]
+  H --> I[Dependency and secret review]
+  I -->|all gates pass| J[Deploy FE later]
+  I -->|blocker| K[Fix and repeat checks]
+  K --> B
+~~~
+
+The repository reached the build and automated-test stages in this pipeline. The FE Postman collection still needs Town Square and Challenges examples, and manual browser coverage plus the MongoDB driver advisories remain open. A passing build alone does not establish production readiness.
 
 ## Postman
 
@@ -266,20 +358,25 @@ The dependency audit has **two unresolved critical advisories** in the MongoDB d
 3. Start with `GET /api/health`. A healthy connected response should include `database: connected`.
 4. Use a disposable verified account for login. Save the returned access token in a Postman variable.
 5. Create, list, read, update, and delete a **test** project. Use the returned project ID for later requests.
-6. Remove any test artwork or posts created during manual checks.
+6. Remove any test projects or artwork created during manual checks.
 
 Postman cannot complete the Google account prompt; test that flow in a regular browser.
 
 ## Deployment
 
-The existing live URL is [pixelverse-gilt.vercel.app](https://pixelverse-gilt.vercel.app/). The homepage and `/api/health` returned HTTP 200 during this documentation pass, and the health response reported `database: connected`. This push does **not** deploy or prove that the live deployment contains this FE milestone.
+The existing live URL is [pixelverse-gilt.vercel.app](https://pixelverse-gilt.vercel.app/). The homepage, `/api/health`, and the Evaluation 2 video returned HTTP 200 during this documentation pass. Updating this README does **not** deploy FE or prove that the live deployment matches the latest source.
 
 For a future Vercel deployment from this repository, choose **`FE` as the Root Directory**. Its `package.json`, `vite.config.js`, and `vercel.json` belong together. The Vite build writes `FE/dist/`. Vercel serves the pages and routes HTTP API requests to `FE/api/index.js`; the live endpoint uses `FE/api/live.js`. Configure MongoDB, JWT, OAuth, email, and origin values in private Vercel environment settings.
 
-The current source also has `render.yaml` for an alternative host. Check email transport and live Room connection support on that host before using it.
+The current source also has `render.yaml` for an alternative host. Check email transport and live Room connection support on that host before using it. Resolve the security advisories and finish browser and API release checks before deploying this FE source.
 
 ## Team handoff
 
-The remaining **approximately 20%** is for the next teammate to add and verify: Timed Challenges (pages, API routes, seed script, and integration/journey tests), re-enabling the final community UI gate, the MongoDB dependency security upgrade, cross-device and mobile QA, accessibility, performance under larger Rooms and Gallery feeds, production moderation and backup operations, deployment of the reviewed FE commit, and final polish. This is a planning split; the implementation and tests above describe what is actually in this push.
+The three-person team has now contributed the editor, Gallery, Rooms, Town Square, and Challenges feature source. Remaining work is release hardening:
 
-Start with the [FE quick start](FE/README.md), [frontend notes](FE/frontend/README.md), [backend notes](FE/backend/README.md), and [environment template](FE/.env.example). Keep future work in focused commits so each teammate's contribution is visible.
+1. Add Town Square and Challenges requests to the [FE Postman collection](FE/postman/PixelVerse.postman_collection.json), then manually verify health, sign-in, project CRUD, publishing, and community flows against the intended deployment.
+2. Validate a compatible MongoDB driver/Mongoose update that clears the two critical advisories while keeping the full integration suite green.
+3. Check mobile layouts, accessibility, verification/reset email delivery, Google prompts, and two-device Room behavior on the target HTTPS origin.
+4. Review Gallery/Room performance and moderation or backup operations, then deploy only after the release checks pass.
+
+Keep [`.env.example`](FE/.env.example) as the public template and put real credentials only in private environment settings. The original banner and linked videos are documentation assets; no screenshots were added by this README update.

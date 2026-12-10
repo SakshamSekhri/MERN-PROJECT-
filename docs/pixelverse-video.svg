@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-labelledby="title desc">
+  <title id="title">Watch the PixelVerse guided tour</title>
+  <desc id="desc">A pixel-art video card with a play button and a caption inviting viewers to watch the walkthrough.</desc>
+  <rect width="900" height="300" fill="#132430"/>
+  <rect x="12" y="12" width="876" height="276" fill="none" stroke="#506977" stroke-width="3"/>
+  <rect x="32" y="32" width="836" height="236" fill="#1b2e3b"/>
+  <g fill="#314957">
+    <rect x="45" y="47" width="28" height="28"/><rect x="79" y="47" width="28" height="28"/>
+    <rect x="45" y="81" width="28" height="28"/><rect x="79" y="81" width="28" height="28"/>
+    <rect x="793" y="191" width="28" height="28"/><rect x="827" y="191" width="28" height="28"/>
+    <rect x="793" y="225" width="28" height="28"/><rect x="827" y="225" width="28" height="28"/>
+  </g>
+  <rect x="86" y="113" width="74" height="74" fill="#ffbb63"/>
+  <rect x="94" y="121" width="58" height="58" fill="#233744"/>
+  <path d="M113 132v36l29-18z" fill="#ffbb63"/>
+  <text x="194" y="136" fill="#f8e8cb" font-family="Consolas,monospace" font-size="36" font-weight="bold" letter-spacing="3">WATCH THE TOUR</text>
+  <text x="196" y="177" fill="#41c3d9" font-family="Consolas,monospace" font-size="17">Canvas · animation · Gallery · Rooms · Challenges</text>
+  <text x="196" y="216" fill="#a7bcc7" font-family="Consolas,monospace" font-size="15">Open the MP4 · captions linked below</text>
+  <rect x="32" y="262" width="300" height="6" fill="#ff4d8d"/>
+  <rect x="332" y="262" width="238" height="6" fill="#ffbb63"/>
+  <rect x="570" y="262" width="298" height="6" fill="#41c3d9"/>
+</svg>

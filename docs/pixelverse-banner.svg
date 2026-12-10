@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">PixelVerse Final Evaluation</title>
+  <desc id="desc">A dark pixel-art banner with a colorful canvas, pixel heart, and the words Draw, Animate, Share.</desc>
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" fill="none" stroke="#344552" stroke-width="1"/>
+    </pattern>
+    <pattern id="stars" width="72" height="72" patternUnits="userSpaceOnUse">
+      <rect x="13" y="15" width="3" height="3" fill="#7ab4c9" opacity=".55"/>
+      <rect x="53" y="44" width="2" height="2" fill="#ffc36b" opacity=".55"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="360" fill="#101c28"/>
+  <rect width="1200" height="360" fill="url(#stars)"/>
+  <rect x="18" y="18" width="1164" height="324" fill="none" stroke="#526675" stroke-width="3"/>
+  <rect x="18" y="18" width="224" height="7" fill="#ffbb63"/>
+  <rect x="242" y="18" width="106" height="7" fill="#ff4d8d"/>
+  <rect x="348" y="18" width="86" height="7" fill="#41c3d9"/>
+  <rect x="60" y="68" width="13" height="13" fill="#ffbb63"/>
+  <rect x="77" y="68" width="13" height="13" fill="#ff4d8d"/>
+  <rect x="94" y="68" width="13" height="13" fill="#41c3d9"/>
+  <text x="60" y="152" fill="#f8e8cb" font-family="Consolas,monospace" font-size="70" font-weight="bold" letter-spacing="5">PIXELVERSE</text>
+  <text x="64" y="197" fill="#ffbb63" font-family="Consolas,monospace" font-size="19" font-weight="bold" letter-spacing="5">DRAW  ·  ANIMATE  ·  SHARE</text>
+  <text x="64" y="256" fill="#a7bcc7" font-family="Consolas,monospace" font-size="17">A pixel art studio and creative community</text>
+  <rect x="61" y="285" width="341" height="32" fill="#233744" stroke="#41c3d9" stroke-width="2"/>
+  <text x="75" y="307" fill="#41c3d9" font-family="Consolas,monospace" font-size="13" font-weight="bold" letter-spacing="2">FINAL EVALUATION · CREATIVE STUDIO</text>
+  <rect x="796" y="43" width="335" height="276" fill="#060e16" stroke="#658391" stroke-width="5"/>
+  <rect x="815" y="63" width="297" height="225" fill="#1b2a37"/>
+  <rect x="815" y="63" width="297" height="225" fill="url(#grid)"/>
+  <rect x="815" y="295" width="297" height="6" fill="#354f5c"/>
+  <rect x="837" y="312" width="20" height="7" fill="#ffbb63"/>
+  <rect x="863" y="312" width="20" height="7" fill="#ff4d8d"/>
+  <rect x="889" y="312" width="20" height="7" fill="#41c3d9"/>
+  <path d="M880 110h40v20h20v-20h40v20h20v40h-20v20h-20v20h-20v20h-20v-20h-20v-20h-20v-20h-20v-40h20z" fill="#ff4d8d" shape-rendering="crispEdges"/>
+  <rect x="900" y="130" width="20" height="20" fill="#ff7ea9"/>
+  <rect x="960" y="130" width="20" height="20" fill="#ff7ea9"/>
+  <rect x="920" y="190" width="20" height="20" fill="#d92c70"/>
+  <rect x="1019" y="93" width="42" height="42" fill="#ffbb63"/>
+  <rect x="1028" y="102" width="24" height="24" fill="#ffe19b"/>
+  <rect x="1040" y="171" width="20" height="20" fill="#41c3d9"/>
+  <rect x="1060" y="191" width="20" height="20" fill="#41c3d9"/>
+  <rect x="1040" y="211" width="20" height="20" fill="#41c3d9"/>
+  <rect x="824" y="220" width="22" height="22" fill="#5e9f64"/>
+  <rect x="846" y="198" width="22" height="44" fill="#75b876"/>
+  <rect x="868" y="220" width="22" height="22" fill="#5e9f64"/>
+</svg>
