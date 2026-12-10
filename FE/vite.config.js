@@ -18,6 +18,7 @@ export default defineConfig({
         googleBridge: fileURLToPath(new URL('./frontend/google-bridge.html', import.meta.url)),
         gallery: fileURLToPath(new URL('./frontend/gallery.html', import.meta.url)),
         townSquare: fileURLToPath(new URL('./frontend/town-square.html', import.meta.url)),
+        challenges: fileURLToPath(new URL('./frontend/challenges.html', import.meta.url)),
         contact: fileURLToPath(new URL('./frontend/contact.html', import.meta.url)),
         guides: fileURLToPath(new URL('./frontend/guides.html', import.meta.url)),
         changelog: fileURLToPath(new URL('./frontend/changelog.html', import.meta.url)),
