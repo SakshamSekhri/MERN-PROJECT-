@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/pixelverse-banner.svg" alt="PixelVerse: draw, animate, share" width="100%"></p>
+<p align="center"><a href="https://pixelverse-gilt.vercel.app/"><img src="docs/pixelverse-banner.svg" alt="Open the live PixelVerse site" width="100%"></a></p>
 
 # 🎮 PixelVerse · Final Evaluation
 
