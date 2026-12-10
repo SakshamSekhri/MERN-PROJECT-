@@ -1,16 +1,17 @@
 <p align="center"><a href="https://pixelverse-gilt.vercel.app/"><img src="docs/pixelverse-banner.svg" alt="Open the live PixelVerse site" width="100%"></a></p>
 
-# 🎮 PixelVerse · Final Evaluation
+<h1 align="center">🎮 PixelVerse</h1>
+<p align="center"><strong>Draw pixels. Animate stories. Create together.</strong><br>A pixel-art studio and creative community built with React, Express, MongoDB, and WebSockets.</p>
+<p align="center"><a href="https://pixelverse-gilt.vercel.app/">🌐 Live site</a> &nbsp;·&nbsp; <a href="https://pixelverse-gilt.vercel.app/blank.html">🎨 Open editor</a> &nbsp;·&nbsp; <a href="https://pixelverse-gilt.vercel.app/gallery.html">🖼️ Gallery</a> &nbsp;·&nbsp; <a href="https://pixelverse-gilt.vercel.app/tutorial/pixelverse-tour-ava-motion.mp4">▶️ Watch tour</a></p>
 
-**A pixel art studio with animation, private cloud projects, a Gallery, and shared creative tools.** Built with React 19, Vite, Express 5, MongoDB/Mongoose, and WebSockets.
+| ✨ Create | ☁️ Keep | 🤝 Connect |
+| :--- | :--- | :--- |
+| Draw, convert images, animate frames, and export pixel art. | Recover drafts locally or save private projects to MongoDB. | Publish to Gallery, collaborate in Rooms, and join community Challenges. |
 
-[🌐 Existing live site](https://pixelverse-gilt.vercel.app/) · [🎨 Editor](https://pixelverse-gilt.vercel.app/blank.html) · [🖼️ Gallery](https://pixelverse-gilt.vercel.app/gallery.html) · [📖 Guides](https://pixelverse-gilt.vercel.app/guides.html) · [💚 API health](https://pixelverse-gilt.vercel.app/api/health)
+> **Final Evaluation source:** `CE1/` and `CE2/` preserve earlier evaluations; `FE/` contains the complete feature source from the three-person team. The [existing deployment](https://pixelverse-gilt.vercel.app/) may differ from this checkout. Release checks and the MongoDB dependency advisory are listed below; pushing documentation does not deploy FE.
 
-> **Repository status · full FE feature source.** `CE1/` and `CE2/` preserve earlier evaluations; `FE/` now contains the editor, Motion Lab, Gallery, Rooms, Town Square, and Challenges from the three-person team. Launch checks and the MongoDB dependency advisory remain open. The linked live site is an **existing deployment** and may differ from this GitHub checkout; this README update does not deploy FE.
-
-PixelVerse takes an artwork from its first pixel to a saved, animated, published, or shared project. The current checkout includes the editor, image tools, accounts, cloud projects, Gallery, Motion Lab, live Rooms, Town Square, and timed Challenges. The banner and video card are original SVG illustrations; no screenshots are included in this documentation update.
-
-## Contents
+<details>
+<summary><strong>🧭 Explore the documentation</strong></summary>
 
 - [Features at a glance](#features-at-a-glance)
 - [Watch the walkthrough](#watch-the-walkthrough)
@@ -31,7 +32,11 @@ PixelVerse takes an artwork from its first pixel to a saved, animated, published
 - [Deployment](#deployment)
 - [Team handoff](#team-handoff)
 
+</details>
+
 ## Features at a glance
+
+<p align="center"><img src="docs/pixelverse-showcase.svg" alt="Pixel art panels showing creation, animation, and sharing in PixelVerse" width="100%"></p>
 
 | Area | Current GitHub checkout |
 | --- | --- |

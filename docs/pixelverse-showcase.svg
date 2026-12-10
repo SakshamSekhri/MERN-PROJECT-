@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 294" role="img" aria-labelledby="title desc">
+  <title id="title">The PixelVerse creative loop</title>
+  <desc id="desc">Three pixel-art panels show creating on a grid, animating frames, and sharing artwork with a community.</desc>
+  <rect width="1200" height="294" fill="#101c28"/>
+  <rect x="12" y="12" width="1176" height="270" fill="none" stroke="#4c6978" stroke-width="2"/>
+  <text x="36" y="45" fill="#f8e8cb" font-family="Consolas,monospace" font-size="20" font-weight="bold" letter-spacing="4">THE CREATIVE LOOP</text>
+  <rect x="36" y="62" width="354" height="196" fill="#1b2e3b" stroke="#ffbb63" stroke-width="3"/>
+  <rect x="423" y="62" width="354" height="196" fill="#1b2e3b" stroke="#ff4d8d" stroke-width="3"/>
+  <rect x="810" y="62" width="354" height="196" fill="#1b2e3b" stroke="#41c3d9" stroke-width="3"/>
+  <rect x="36" y="62" width="354" height="8" fill="#ffbb63"/>
+  <rect x="423" y="62" width="354" height="8" fill="#ff4d8d"/>
+  <rect x="810" y="62" width="354" height="8" fill="#41c3d9"/>
+  <text x="57" y="101" fill="#ffbb63" font-family="Consolas,monospace" font-size="19" font-weight="bold" letter-spacing="2">01 / CREATE</text>
+  <text x="444" y="101" fill="#ff7eaa" font-family="Consolas,monospace" font-size="19" font-weight="bold" letter-spacing="2">02 / ANIMATE</text>
+  <text x="831" y="101" fill="#68d9ec" font-family="Consolas,monospace" font-size="19" font-weight="bold" letter-spacing="2">03 / CONNECT</text>
+  <rect x="57" y="121" width="112" height="112" fill="#10202b" stroke="#607c8b" stroke-width="2"/>
+  <path d="M57 149h112M57 177h112M57 205h112M85 121v112M113 121v112M141 121v112" stroke="#314958" stroke-width="1"/>
+  <path d="M85 149h28v28h28v28H85z" fill="#ff4d8d"/>
+  <rect x="113" y="149" width="28" height="28" fill="#ffbb63"/>
+  <rect x="85" y="205" width="28" height="28" fill="#41c3d9"/>
+  <text x="190" y="157" fill="#f8e8cb" font-family="Consolas,monospace" font-size="17" font-weight="bold">Every pixel</text>
+  <text x="190" y="181" fill="#f8e8cb" font-family="Consolas,monospace" font-size="17" font-weight="bold">starts here.</text>
+  <text x="190" y="219" fill="#a7bcc7" font-family="Consolas,monospace" font-size="13">Canvas + image tools</text>
+  <rect x="445" y="127" width="80" height="80" fill="#10202b" stroke="#607c8b" stroke-width="2"/>
+  <rect x="536" y="127" width="80" height="80" fill="#10202b" stroke="#ff4d8d" stroke-width="2"/>
+  <rect x="627" y="127" width="80" height="80" fill="#10202b" stroke="#607c8b" stroke-width="2"/>
+  <path d="M468 160h28v14h-28zM559 151h28v28h-28zM650 143h28v42h-28z" fill="#ff4d8d"/>
+  <rect x="445" y="219" width="262" height="8" fill="#314958"/>
+  <rect x="445" y="219" width="120" height="8" fill="#ff4d8d"/>
+  <path d="M568 215v16l13-8z" fill="#f8e8cb"/>
+  <text x="831" y="142" fill="#f8e8cb" font-family="Consolas,monospace" font-size="15" font-weight="bold">Gallery · Rooms · Challenges</text>
+  <rect x="834" y="161" width="52" height="52" fill="#ffbb63"/>
+  <rect x="843" y="170" width="34" height="34" fill="#2b5362"/>
+  <rect x="898" y="161" width="52" height="52" fill="#41c3d9"/>
+  <path d="M906 195l16-22 20 22z" fill="#1b2e3b"/>
+  <rect x="962" y="161" width="52" height="52" fill="#ff4d8d"/>
+  <path d="M971 174h34v26h-34z" fill="#6a2b54"/>
+  <path d="M1029 177h30v7h-30zM1037 191h48v7h-48zM1029 205h37v7h-37z" fill="#68d9ec"/>
+  <text x="831" y="238" fill="#a7bcc7" font-family="Consolas,monospace" font-size="13">Save work. Share ideas. Make art together.</text>
+</svg>
