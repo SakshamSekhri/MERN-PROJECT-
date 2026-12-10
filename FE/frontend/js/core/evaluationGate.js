@@ -1,7 +1,6 @@
 import '../../css/evaluationGate.css';
 
-// Re-enable the final community UI after teammate-owned pages and API routes return.
-export const finalFeaturesEnabled = false;
+export const finalFeaturesEnabled = import.meta.env.VITE_SHOW_FINAL_FEATURES !== 'false';
 
 export function applyEvaluationGate() {
   if (finalFeaturesEnabled) return;
@@ -9,7 +8,7 @@ export function applyEvaluationGate() {
     element.textContent = element.dataset.eval2Text;
   });
   document.querySelectorAll('video[data-pixelverse-tour]').forEach(video => {
-    video.removeAttribute('poster');
+    video.poster = '/tutorial/pixelverse-tour-evaluation-2-poster.png?v=20261124-image-export';
     video.querySelector('source').src = '/tutorial/pixelverse-tour-evaluation-2.mp4?v=20261124-image-export';
     video.querySelector('track').src = '/tutorial/pixelverse-tour-evaluation-2.vtt?v=20261124-image-export';
     video.load();
