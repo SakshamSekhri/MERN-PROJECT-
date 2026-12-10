@@ -50,9 +50,9 @@ All major FE feature areas are present in the source tree. The remaining work is
 
 ## Watch the walkthrough
 
-[![Watch the PixelVerse guided tutorial](docs/pixelverse-video.svg)](FE/frontend/public/tutorial/pixelverse-tour-ava-motion.mp4)
+[![Watch the PixelVerse guided tutorial](docs/pixelverse-video.svg)](https://pixelverse-gilt.vercel.app/tutorial/pixelverse-tour-ava-motion.mp4)
 
-The linked [full FE walkthrough](FE/frontend/public/tutorial/pixelverse-tour-ava-motion.mp4) covers canvas tools, animation, image conversion, cloud saves, Gallery, Rooms, Town Square, and Challenges. [English captions](FE/frontend/public/tutorial/pixelverse-tour.vtt) are available separately. An [Evaluation 2 cut](FE/frontend/public/tutorial/pixelverse-tour-evaluation-2.mp4) and its [captions](FE/frontend/public/tutorial/pixelverse-tour-evaluation-2.vtt) are also shipped. GitHub may open the MP4 in its file viewer or download it; the card is a link, not an embedded player.
+Click the card to play the [full FE walkthrough](https://pixelverse-gilt.vercel.app/tutorial/pixelverse-tour-ava-motion.mp4) in your browser. It covers canvas tools, animation, image conversion, cloud saves, Gallery, Rooms, Town Square, and Challenges. For the video with chapter controls and [English captions](FE/frontend/public/tutorial/pixelverse-tour.vtt), open the [Guides page](https://pixelverse-gilt.vercel.app/guides.html). The [Evaluation 2 cut](FE/frontend/public/tutorial/pixelverse-tour-evaluation-2.mp4) and its [captions](FE/frontend/public/tutorial/pixelverse-tour-evaluation-2.vtt) are also in the repository.
 
 ### Where artwork lives
 
